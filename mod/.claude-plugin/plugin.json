@@ -1,0 +1,9 @@
+{
+  "name": "workstream-tracker",
+  "version": "0.2.0",
+  "description": "Keeps each session on its workstream: goal and current task in the system prompt, a tracker tool, and a pane for your decisions and tests.",
+  "types": "./types/index.d.ts",
+  "author": {
+    "name": "Dabeer Farooqi"
+  }
+}

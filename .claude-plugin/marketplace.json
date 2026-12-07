@@ -1,0 +1,5 @@
+{
+  "name": "dabeer-local",
+  "owner": { "name": "Dabeer Farooqi" },
+  "plugins": [{ "name": "workstream-tracker", "source": "./mod", "description": "Workstream tracker: goal and current task in every session, a tracker tool, and a pane for decisions and tests." }]
+}
