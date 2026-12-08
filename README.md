@@ -11,14 +11,18 @@ Made by Dabeer Farooqi.
 
 Needs Node 18 or later.
 
-1. Unzip so this folder is at `~/.claude/tracker` (that exact path, the plugin looks for
-   `tracker.js` there).
+1. Clone it to `~/.claude/tracker` (that exact path, the plugin looks for `tracker.js` there):
+   ```
+   git clone git@github.com:dabeer445/claude-tracker.git ~/.claude/tracker
+   ```
 2. In Claude Code:
    ```
    /plugin marketplace add ~/.claude/tracker
    /plugin install workstream-tracker@dabeer-local
    ```
 3. Restart Claude Code, or run `/reload-plugins`.
+
+To update: `git -C ~/.claude/tracker pull`, then `/reload-plugins`.
 
 The agent calls you by the first name in `git config --global user.name`. To use another name,
 set `TRACKER_USER` in your shell or in the `env` block of `~/.claude/settings.json`.

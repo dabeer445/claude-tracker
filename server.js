@@ -8,6 +8,11 @@ const path = require('path');
 const store = require('./store');
 
 const PORT = Number(process.env.PORT || 4999);
+// Only this page may use the API. The Host check stops a website that points its own domain at
+// 127.0.0.1 (DNS rebinding) from reading workstreams; the Origin check stops any other website
+// from POSTing answers, which the mod would hand to a live agent session as the user's words.
+const HOSTS = new Set([`localhost:${PORT}`, `127.0.0.1:${PORT}`]);
+const ORIGINS = new Set([...HOSTS].map((h) => `http://${h}`));
 
 // The page may answer decisions, record a test result and open or close a workstream; task
 // status belongs to the agent.
@@ -24,6 +29,8 @@ function send(res, code, body, type = 'application/json') {
 }
 
 http.createServer((req, res) => {
+  if (!HOSTS.has(req.headers.host)) return send(res, 403, { error: 'Forbidden host' });
+  if (req.method !== 'GET' && !ORIGINS.has(req.headers.origin)) return send(res, 403, { error: 'Forbidden origin' });
   const url = new URL(req.url, 'http://x');
   if (req.method === 'GET' && url.pathname === '/') {
     return send(res, 200, fs.readFileSync(path.join(__dirname, 'index.html')), 'text/html');

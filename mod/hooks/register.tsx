@@ -145,6 +145,9 @@ export const register: Register = on => {
 
   on('tool.call', { tool: TOOL }, async ($, e) => {
     const args = Array.isArray(e.args) ? e.args.map(String) : []
+    // The command must come first: tracker.js parses flags anywhere, so ["--json", "answer", …] would
+    // otherwise slip a user-only command past the check below.
+    if (args[0]?.startsWith('-')) return { deny: 'Put the command first, then its flags, e.g. ["where", "--json"].' }
     if (HUMAN_ONLY.has(args[0] ?? '')) return { deny: 'Only the user answers decisions and records tests, in the pane or the web page.' }
     const full = WITH_SESSION.has(args[0] ?? '') ? [...args, '--session', await $.session.id()] : args
     const r = await cli($, full)
