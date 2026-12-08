@@ -13,7 +13,7 @@ Needs Node 18 or later.
 
 1. Clone it to `~/.claude/tracker` (that exact path, the plugin looks for `tracker.js` there):
    ```
-   git clone git@github.com:dabeer445/claude-tracker.git ~/.claude/tracker
+   git clone https://github.com/dabeer445/claude-tracker.git ~/.claude/tracker
    ```
 2. In Claude Code:
    ```
@@ -37,3 +37,7 @@ plans tasks. `node ~/.claude/tracker/tracker.js` lists every command.
 `node ~/.claude/tracker/server.js` serves an overview of every workstream at
 http://localhost:4999. With `TRACKER_NOTIFY=1` on macOS and `terminal-notifier` installed
 (`brew install terminal-notifier`), it also reminds you about decisions and tests waiting on you.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Copyright (c) 2026 Dabeer Farooqi.
